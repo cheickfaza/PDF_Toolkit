@@ -1,0 +1,35 @@
+{
+  "ocr": {
+    "languages": ["fra", "eng"],
+    "image_dpi": 300,
+    "preprocessing": true,
+    "confidence_threshold": 60
+  },
+  "export": {
+    "default_format": "both",
+    "pdf_font": "DejaVu",
+    "pdf_font_size": 11,
+    "pdf_page_size": "A4",
+    "word_font": "Times New Roman",
+    "word_font_size": 11
+  },
+  "cleaning": {
+    "remove_stamps": true,
+    "remove_table_noise": true,
+    "corrections_enabled": true,
+    "min_line_length": 3,
+    "max_symbol_ratio": 0.5
+  },
+  "processing": {
+    "max_file_size_mb": 50,
+    "timeout_seconds": 300,
+    "parallel_processing": false,
+    "temp_dir": "data/temp"
+  },
+  "output": {
+    "preserve_structure": true,
+    "include_metadata": true,
+    "compress_images": false,
+    "timestamp_files": true
+  }
+}

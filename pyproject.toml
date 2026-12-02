@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pdftoolkit"
+name = "pdf-toolkit"
 version = "1.0.0"
 description = "Free and open-source PDF toolbox: extract text (with OCR), clean it and export to PDF, Word, TXT and JSON. 100% offline."
 readme = "README.md"

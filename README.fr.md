@@ -132,7 +132,7 @@ flowchart LR
 - [ ] Fusion, découpage et compression de PDF
 - [ ] Ajout de filigranes (watermark)
 - [ ] Interface web (locale, hors ligne)
-- [ ] Publication sur PyPI (`pip install pdftoolkit`)
+- [ ] Publication sur PyPI (`pip install pdf-toolkit`)
 - [ ] Installateurs Windows & macOS en un clic
 
 💡 **Vous voulez aider ?** Choisissez un élément de la feuille de route — les [issues pour débutants](https://github.com/cheickfaza/PDF_Toolkit/issues?q=label%3A%22good+first+issue%22) sont étiquetées.

@@ -132,7 +132,7 @@ flowchart LR
 - [ ] Merge, split & compress PDFs
 - [ ] Watermarking
 - [ ] Web UI (local, offline)
-- [ ] Publish to PyPI (`pip install pdftoolkit`)
+- [ ] Publish to PyPI (`pip install pdf-toolkit`)
 - [ ] Windows & macOS one-click installers
 
 💡 **Want to help?** Pick an item from the roadmap — [good first issues](https://github.com/cheickfaza/PDF_Toolkit/issues?q=label%3A%22good+first+issue%22) are labelled.

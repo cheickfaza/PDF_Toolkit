@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ❓ Question / usage help
+    url: https://github.com/cheickfaza/PDF_Toolkit/issues
+    about: Open a normal issue with the "question" label.

@@ -1,313 +1,183 @@
-# PDF Toolkit - Suite Complète de Traitement PDF
+<div align="center">
 
-[![Python Version](https://img.shields.io/badge/python-3.7%2B-blue.svg)](https://python.org)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
-[![Code Quality](https://img.shields.io/badge/code_quality-A%2B-brightgreen.svg)]()
+# 🧰 PDF Toolkit
 
-🚀 **Outils professionnels pour extraire, nettoyer et convertir des documents PDF complexes**
+**The free & open-source PDF toolbox — extract, clean and convert PDFs, including scanned ones.**
 
----
+Extract text with OCR • Clean stamps & noise • Export to PDF / Word / TXT / JSON • **100% offline**
 
-## 📋 Table des matières
+[English] | [**Français**](README.fr.md)
 
-- [Présentation](#présentation)
-- [Installation](#installation)
-- [Architecture](#architecture)
-- [Guide d'utilisation](#guide-dutilisation)
-- [Fonctionnalités](#fonctionnalités)
-- [Exemples](#exemples)
-- [Documentation](#documentation)
-- [Contributions](#contributions)
+[![CI](https://github.com/cheickfaza/PDF_Toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/cheickfaza/PDF_Toolkit/actions/workflows/ci.yml)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2.svg)](https://github.com/sponsors/cheickfaza)
+
+</div>
 
 ---
 
-## 🎯 Présentation
+## 💸 Stop paying for PDF tools
 
-PDF Toolkit est une suite complète d'outils Python pour traiter des documents PDF complexes avec images, tableaux et tampons. Développée pour extraire intelligemment le contenu des PDF scannés et administratifs.
+Most people pay monthly subscriptions for features they use a few times a month.
+PDF Toolkit does the job **for free, forever, and fully offline** — your documents never leave your computer.
 
-### ✅ Points forts
+| | PDF Toolkit | Adobe Acrobat Pro | Smallpdf | iLovePDF Premium |
+|---|---|---|---|---|
+| **Price** | **Free (MIT)** | ≈ $240/yr | ≈ $96/yr | ≈ $48/yr |
+| **OCR on scanned PDFs** | ✅ | ✅ | ✅ | ✅ |
+| **Remove stamps & noise** | ✅ automatic | ❌ | ❌ | ❌ |
+| **Export Word / TXT / JSON** | ✅ | ✅ | ✅ | Partial |
+| **Works offline** | ✅ | ❌ (account required) | ❌ (web) | ❌ (web) |
+| **Your files stay private** | ✅ | ❌ cloud | ❌ cloud | ❌ cloud |
+| **Batch processing** | ✅ | ✅ | Limited | ✅ |
 
-- **Extraction multi-méthodes** : Texte direct + PyPDF2 + OCR avancé
-- **Nettoyage intelligent** : Filtre automatique des tampons et bruit
-- **Support multilingue** : Français, anglais, et plus
-- **Export multiples** : PDF, Word, TXT, JSON
-- **Interface CLI** : Simple et puissante
-- **Architecture propre** : Code organisé et documenté
+*Prices are approximate public list prices, subject to change.*
 
 ---
 
-## 🛠️ Installation
+## ✨ Features
 
-### Installation automatique (recommandé)
+- 🔍 **Three extraction methods combined** — `pdftotext` (layout-aware), PyPDF2 and Tesseract OCR, so even scanned documents are readable again
+- 🧹 **Smart cleaning** — automatically removes stamps (CONFIDENTIEL, URGENT, APPROUVÉ...), table noise, dates/times and fixes common OCR mistakes in French
+- 🌍 **Multilingual OCR** — French + English by default, any Tesseract language pack works
+- 📤 **Multiple exports** — TXT, JSON, PDF and Word (.docx)
+- 🖥️ **Modern CLI** — `pdftoolkit extract`, `pdftoolkit clean`, `pdftoolkit info`
+- 🐍 **Python API** — import and use in your own scripts
+- 🔒 **Privacy first** — no account, no cloud, no upload. Everything runs on your machine
+- ⚖️ **MIT licensed** — free for personal and commercial use
+
+---
+
+## 🚀 Quick start
 
 ```bash
-# Clonez le projet
-git clone <repository_url>
-cd PDF_Toolkit
+# Install (PyPI release coming soon — for now, install straight from GitHub)
+pip install "git+https://github.com/cheickfaza/PDF_Toolkit.git"
 
-# Lancez l'installation automatique
-chmod +x scripts/setup.sh
-./scripts/setup.sh
-```
-
-### Installation manuelle
-
-```bash
-# Dépendances système
-sudo apt-get update
+# System dependencies (Linux/Debian)
 sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-fra
+```
 
-# Dépendances Python
-pip install --break-system-packages PyPDF2 Pillow reportlab python-docx
+> **Windows / macOS:** install [poppler](https://poppler.freedesktop.org/) and [tesseract](https://github.com/tesseract-ocr/tesseract) with your favourite package manager (`choco`, `brew`...). Linux is fully supported out of the box.
 
-# Rendez les scripts exécutables
-chmod +x src/*.py
+### Extract a PDF (with OCR)
+
+```bash
+pdftoolkit extract document.pdf              # TXT + JSON output
+pdftoolkit extract scan.pdf -l fra+eng       # choose OCR languages
+pdftoolkit extract doc.pdf --save-images     # also save extracted images
+```
+
+### Clean extracted text & export
+
+```bash
+pdftoolkit clean extracted.txt               # TXT + PDF + Word
+pdftoolkit clean extracted.txt --formats txt,pdf
+```
+
+### Check your setup
+
+```bash
+pdftoolkit info
 ```
 
 ---
 
-## 📁 Architecture
-
-```
-PDF_Toolkit/
-├── src/                    # Scripts Python principaux
-│   ├── pdf_text_extractor.py    # Extraction PDF complète
-│   └── text_cleaner_exporter.py # Nettoyage et export
-├── config/                 # Fichiers de configuration
-│   └── settings.json           # Paramètres par défaut
-├── data/                   # Données d'entrée/sortie
-│   ├── input/                 # PDF à traiter
-│   ├── output/                # Résultats générés
-│   └── temp/                  # Fichiers temporaires
-├── docs/                   # Documentation détaillée
-│   ├── API.md                 # Référence API
-│   ├── TUTORIAL.md            # Tutoriels
-│   └── TROUBLESHOOTING.md     # Dépannage
-├── examples/               # Exemples d'utilisation
-│   ├── basic_usage.py          # Usage simple
-│   └── batch_processing.py     # Traitement par lot
-├── tests/                  # Tests unitaires
-│   └── test_extractors.py      # Tests des extracteurs
-├── scripts/                # Scripts utilitaires
-│   ├── setup.sh               # Installation
-│   └── batch_process.sh        # Traitement batch
-├── requirements.txt        # Dépendances Python
-└── README.md              # Ce fichier
-```
-
----
-
-## 🚀 Guide d'utilisation
-
-### Extraction simple d'un PDF
-
-```bash
-# Extraction complète avec OCR
-python3 src/pdf_text_extractor.py data/input/document.pdf
-
-# Avec options avancées
-python3 src/pdf_text_extractor.py data/input/document.pdf \
-  --save-images \
-  --format both \
-  -l fra+eng
-```
-
-### Nettoyage et export
-
-```bash
-# Nettoyer le texte et générer PDF/Word
-python3 src/text_cleaner_exporter.py
-
-# Traitement personnalisé
-python3 src/text_cleaner_exporter.py \
-  --input data/input/extracted.txt \
-  --output-dir data/output/cleaned
-```
-
-### Traitement par lot
-
-```bash
-# Traiter plusieurs PDF
-./scripts/batch_process.sh data/input/*.pdf
-
-# Avec configuration personnalisée
-python3 examples/batch_processing.py \
-  --config config/batch_settings.json
-```
-
----
-
-## ⚡ Fonctionnalités
-
-### 📖 Extraction PDF (`pdf_text_extractor.py`)
-
-- **3 méthodes combinées** : Texte direct, PyPDF2, OCR
-- **Support images** : Extraction automatique avec pdfimages
-- **OCR multilingue** : Tesseract avec plusieurs langues
-- **Formats sortie** : TXT, JSON, images séparées
-
-#### Options principales
-
-```bash
-Options:
-  pdf_file                Fichier PDF à traiter
-  -o, --output           Répertoire de sortie (default: extracted_content)
-  -l, --languages        Langues OCR (default: fra+eng)
-  --save-images          Sauvegarder les images extraites
-  --format               Format sortie: txt/json/both (default: both)
-  --no-ocr               Désactiver l'OCR
-  --install-deps         Installer les dépendances
-```
-
-### 🧹 Nettoyage et Export (`text_cleaner_exporter.py`)
-
-- **Filtre tampons** : Suppression automatique des stamps
-- **Nettoyage tableaux** : Ignore le bruit des tableaux
-- **Correction OCR** : Corrige les erreurs courantes
-- **Export multiples** : PDF, Word, TXT
-
-#### Filtres appliqués
-
-- Tampons : CONFIDENTIEL, URGENT, APPROUVÉ, etc.
-- Symboles : Lignes de caractères non alphanumériques
-- Dates/Heures : Formats potentiels de tampons
-- Bruit tableaux : Lignes de séparation, bordures
-
----
-
-## 📚 Exemples
-
-### Exemple 1 : Document administratif
+## 🐍 Use as a Python library
 
 ```python
-from src.pdf_text_extractor import PDFTextExtractor
+from pdftoolkit import PDFTextExtractor, TextCleanerExporter
 
-# Extraction complète
-extractor = PDFTextExtractor("data/output")
-result = extractor.process_pdf(
-    "data/input/admin_doc.pdf",
-    languages="fra+eng",
-    include_ocr=True,
-    save_images=True
-)
+# 1. Extract text from a PDF
+extractor = PDFTextExtractor("output")
+result = extractor.process_pdf("document.pdf", languages="fra+eng")
 
-# Export des résultats
-extractor.save_results(result, "both")
-```
-
-### Exemple 2 : Nettoyage personnalisé
-
-```python
-from src.text_cleaner_exporter import TextCleanerExporter
-
+# 2. Clean it and export to TXT, PDF and Word
 cleaner = TextCleanerExporter()
-
-# Nettoyage avec filtres personnalisés
-cleaned_text = cleaner.clean_text(raw_text)
-
-# Génération PDF et Word
-cleaner.create_pdf_from_text(cleaned_text, "output.pdf")
-cleaner.create_word_from_text(cleaned_text, "output.docx")
-```
-
-### Exemple 3 : Traitement batch
-
-```bash
-#!/bin/bash
-# Traite tous les PDF d'un dossier
-for pdf in data/input/*.pdf; do
-    echo "Traitement de: $pdf"
-    python3 src/pdf_text_extractor.py "$pdf" \
-      --output "data/output/$(basename "$pdf" .pdf)" \
-      --save-images
-done
+cleaned = cleaner.clean_text(result["direct_text"])
+cleaner.create_pdf_from_text(cleaned, "clean_document.pdf")
+cleaner.create_word_from_text(cleaned, "clean_document.docx")
 ```
 
 ---
 
-## 📖 Documentation
+## ⚙️ How it works
 
-- **[API Reference](docs/API.md)** : Documentation complète des API
-- **[Tutoriels](docs/TUTORIAL.md)** : Guides pas-à-pas
-- **[Dépannage](docs/TROUBLESHOOTING.md)** : Problèmes courants et solutions
-
----
-
-## 🧪 Tests
-
-```bash
-# Lancer tous les tests
-python3 -m pytest tests/
-
-# Test d'un module spécifique
-python3 tests/test_extractors.py
-
-# Test avec coverage
-python3 -m pytest --cov=src tests/
+```mermaid
+flowchart LR
+    A[📄 PDF file] --> B[Extract]
+    B --> C[pdftotext]
+    B --> D[PyPDF2]
+    B --> E[Tesseract OCR]
+    C --> F[🧹 Smart cleaning]
+    D --> F
+    E --> F
+    F --> G[TXT]
+    F --> H[PDF]
+    F --> I[Word]
+    F --> J[JSON]
 ```
 
 ---
 
-## ⚙️ Configuration
+## 🗺️ Roadmap
 
-### Fichier `config/settings.json`
+- [x] Multi-method text extraction with OCR
+- [x] Smart stamp & noise cleaning
+- [x] Export to TXT / JSON / PDF / Word
+- [x] Unified CLI (`pdftoolkit`)
+- [x] CI with automated tests
+- [ ] Merge, split & compress PDFs
+- [ ] Watermarking
+- [ ] Web UI (local, offline)
+- [ ] Publish to PyPI (`pip install pdftoolkit`)
+- [ ] Windows & macOS one-click installers
 
-```json
-{
-  "ocr": {
-    "languages": ["fra", "eng"],
-    "image_dpi": 300,
-    "preprocessing": true
-  },
-  "export": {
-    "default_format": "both",
-    "pdf_font": "DejaVu",
-    "pdf_font_size": 11
-  },
-  "cleaning": {
-    "remove_stamps": true,
-    "remove_table_noise": true,
-    "corrections_enabled": true
-  }
-}
-```
+💡 **Want to help?** Pick an item from the roadmap — [good first issues](https://github.com/cheickfaza/PDF_Toolkit/issues?q=label%3A%22good+first+issue%22) are labelled.
 
 ---
 
-## 🤝 Contributions
+## ❓ FAQ
 
-Les contributions sont bienvenues ! 
+**Is it really free? What's the catch?**
+No catch. MIT license: use it at work, sell your own product with it, whatever. If it saves you money, a ⭐ or a [sponsorship](https://github.com/sponsors/cheickfaza) keeps development going.
 
-1. Fork le projet
-2. Créer une branche (`git checkout -b feature/amazing-feature`)
-3. Commit les changements (`git commit -m 'Add amazing feature'`)
-4. Push vers la branche (`git push origin feature/amazing-feature`)
-5. Ouvrir une Pull Request
+**How is this different from other PDF libraries (pdfplumber, PyMuPDF...)?**
+Those are libraries for developers. PDF Toolkit is an **end-to-end pipeline**: extraction + OCR + intelligent cleaning + multi-format export, with a ready-to-use CLI. You can also use it as a library.
 
----
+**My scanned PDF gives empty text — why?**
+Make sure Tesseract is installed with the right language pack (`tesseract-ocr-fra` for French). Run `pdftoolkit info` to diagnose.
 
-## 📄 Licence
-
-Ce projet est sous licence MIT - voir le fichier [LICENSE](LICENSE) pour les détails.
+**Is my data safe?**
+Yes. Nothing is uploaded anywhere: everything runs locally on your machine.
 
 ---
 
-## 🆘 Support
+## 🤝 Contributing
 
-- 📧 **Email** : support@pdf-toolkit.com
-- 💬 **Discord** : [Serveur Discord](https://discord.gg/pdf-toolkit)
-- 🐛 **Issues** : [GitHub Issues](https://github.com/user/pdf-toolkit/issues)
+Contributions are very welcome! See [CONTRIBUTING.md](CONTRIBUTING.md). Ideas:
+
+- Improve the cleaning rules (add a language!)
+- Add merge/split/compress modules
+- Improve documentation
+
+## 📄 License
+
+[MIT](LICENSE) — free for personal and commercial use.
+
+## 🛟 Support
+
+- 🐛 [Open an issue](https://github.com/cheickfaza/PDF_Toolkit/issues) for bugs and feature requests
+- ⭐ Star the repo if it's useful to you — that's what keeps it alive
 
 ---
 
-## 🙏 Remerciements
+<div align="center">
 
-- **Tesseract** : OCR engine
-- **ReportLab** : Génération PDF
-- **PyPDF2** : Manipulation PDF
-- **python-docx** : Documents Word
+**If PDF Toolkit saved you money, leave a ⭐ — it helps others discover it.**
 
----
+[↑ Back to top](#-pdf-toolkit)
 
-*PDF Toolkit - Rendez vos PDF accessibles et exploitables* 🚀
+</div>

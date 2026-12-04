@@ -9,6 +9,7 @@ Extract text with OCR • Clean stamps & noise • Export to PDF / Word / TXT / 
 [English] | [**Français**](README.fr.md)
 
 [![CI](https://github.com/cheickfaza/PDF_Toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/cheickfaza/PDF_Toolkit/actions/workflows/ci.yml)
+[![Download EXE](https://img.shields.io/badge/download-.exe-E5484D.svg)](https://github.com/cheickfaza/PDF_Toolkit/releases/latest)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -34,6 +35,26 @@ PDF Toolkit does the job **for free, forever, and fully offline** — your docum
 | **Batch processing** | ✅ | ✅ | Limited | ✅ |
 
 *Prices are approximate public list prices, subject to change.*
+
+---
+
+## 🖥️ Desktop app — no Python needed
+
+Prefer a simple window over a terminal? Download the standalone Windows app:
+
+<div align="center">
+
+[![Download PDF_Toolkit.exe](https://img.shields.io/badge/⬇_Download-PDF_Toolkit.exe-E5484D?style=for-the-badge)](https://github.com/cheickfaza/PDF_Toolkit/releases/latest)
+
+<img src="docs/screenshot.svg" alt="PDF Toolkit desktop application" width="720">
+
+</div>
+
+1. Go to the [Releases page](https://github.com/cheickfaza/PDF_Toolkit/releases/latest) and download `PDF_Toolkit-<version>-Windows-x64.exe`
+2. Double-click and run — no Python, no installation
+3. If SmartScreen shows a warning, click **More info → Run anyway** (unsigned open-source build)
+
+Inside the app: **Extract text** (with OCR), **Merge PDFs**, **Split PDF** (per page / range / N-page blocks), **Clean & convert** (TXT / PDF / Word), **Remove metadata** — with a French/English switch and a dark, modern interface.
 
 ---
 
@@ -129,11 +150,13 @@ flowchart LR
 - [x] Export to TXT / JSON / PDF / Word
 - [x] Unified CLI (`pdftoolkit`)
 - [x] CI with automated tests
-- [ ] Merge, split & compress PDFs
+- [x] Windows .exe desktop app (built automatically, see [Releases](https://github.com/cheickfaza/PDF_Toolkit/releases/latest))
+- [x] Merge & split PDFs (desktop app)
+- [ ] Compress PDFs
 - [ ] Watermarking
 - [ ] Web UI (local, offline)
-- [ ] Publish to PyPI (`pip install pdf-toolkit`)
-- [ ] Windows & macOS one-click installers
+- [ ] Publish to PyPI (`pip install pdftoolkit`)
+- [ ] macOS one-click installer
 
 💡 **Want to help?** Pick an item from the roadmap — [good first issues](https://github.com/cheickfaza/PDF_Toolkit/issues?q=label%3A%22good+first+issue%22) are labelled.
 

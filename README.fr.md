@@ -9,6 +9,7 @@ Extraction avec OCR • Nettoyage des tampons • Export PDF / Word / TXT / JSON
 [**English**](README.md) | [Français]
 
 [![CI](https://github.com/cheickfaza/PDF_Toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/cheickfaza/PDF_Toolkit/actions/workflows/ci.yml)
+[![Télécharger EXE](https://img.shields.io/badge/t%C3%A9l%C3%A9charger-.exe-E5484D.svg)](https://github.com/cheickfaza/PDF_Toolkit/releases/latest)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -34,6 +35,26 @@ PDF Toolkit fait le travail **gratuitement, pour toujours, et entièrement hors 
 | **Traitement par lot** | ✅ | ✅ | Limité | ✅ |
 
 *Prix approximatifs d'après les tarifs publics, susceptibles d'évoluer.*
+
+---
+
+## 🖥️ Application desktop — sans Python
+
+Préférez une fenêtre simple plutôt qu'un terminal ? Téléchargez l'application Windows autonome :
+
+<div align="center">
+
+[![Télécharger PDF_Toolkit.exe](https://img.shields.io/badge/⬇_T%C3%A9l%C3%A9charger-PDF_Toolkit.exe-E5484D?style=for-the-badge)](https://github.com/cheickfaza/PDF_Toolkit/releases/latest)
+
+<img src="docs/screenshot.svg" alt="Application desktop PDF Toolkit" width="720">
+
+</div>
+
+1. Rendez-vous sur la page [Releases](https://github.com/cheickfaza/PDF_Toolkit/releases/latest) et téléchargez `PDF_Toolkit-<version>-Windows-x64.exe`
+2. Double-cliquez pour lancer — sans Python, sans installation
+3. Si SmartScreen affiche un avertissement, cliquez **Plus d'infos → Exécuter quand même** (build open-source non signé)
+
+Dans l'application : **Extraire le texte** (avec OCR), **Fusionner des PDF**, **Diviser un PDF** (page par page / plage / blocs de N pages), **Nettoyer & convertir** (TXT / PDF / Word), **Supprimer les métadonnées** — avec bascule français/anglais et une interface moderne en mode sombre.
 
 ---
 
@@ -129,11 +150,13 @@ flowchart LR
 - [x] Export TXT / JSON / PDF / Word
 - [x] CLI unifiée (`pdftoolkit`)
 - [x] CI avec tests automatisés
-- [ ] Fusion, découpage et compression de PDF
+- [x] Application desktop Windows .exe (construite automatiquement, voir [Releases](https://github.com/cheickfaza/PDF_Toolkit/releases/latest))
+- [x] Fusion et découpage de PDF (application desktop)
+- [ ] Compression de PDF
 - [ ] Ajout de filigranes (watermark)
 - [ ] Interface web (locale, hors ligne)
-- [ ] Publication sur PyPI (`pip install pdf-toolkit`)
-- [ ] Installateurs Windows & macOS en un clic
+- [ ] Publication sur PyPI (`pip install pdftoolkit`)
+- [ ] Installateur macOS en un clic
 
 💡 **Vous voulez aider ?** Choisissez un élément de la feuille de route — les [issues pour débutants](https://github.com/cheickfaza/PDF_Toolkit/issues?q=label%3A%22good+first+issue%22) sont étiquetées.
 

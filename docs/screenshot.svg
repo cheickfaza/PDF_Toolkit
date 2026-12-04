@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="760" viewBox="0 0 1260 760" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <!-- Window background -->
+  <rect width="1260" height="760" fill="#12141C"/>
+  <rect x="0" y="0" width="1260" height="760" rx="10" fill="#12141C" stroke="#2A3040"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="250" height="718" fill="#171A24"/>
+
+  <!-- Logo -->
+  <rect x="24" y="26" width="46" height="46" rx="10" fill="#E5484D"/>
+  <rect x="35" y="36" width="24" height="26" rx="3" fill="#FFFFFF"/>
+  <polygon points="53,36 53,44 59,44" fill="#CBD0DA"/>
+  <text x="37" y="56" font-size="10" font-weight="bold" fill="#E5484D">PDF</text>
+  <text x="82" y="44" font-size="16" font-weight="bold" fill="#E8EBF2">PDF Toolkit</text>
+  <text x="82" y="62" font-size="10" fill="#9AA3B5">Gratuit - Open source - 100% hors ligne</text>
+
+  <!-- Navigation -->
+  <rect x="14" y="104" width="222" height="40" rx="10" fill="#232937"/>
+  <text x="34" y="129" font-size="13" font-weight="bold" fill="#E8EBF2">Extraire le texte</text>
+  <text x="34" y="172" font-size="13" fill="#9AA3B5">Fusionner des PDF</text>
+  <text x="34" y="212" font-size="13" fill="#9AA3B5">Diviser un PDF</text>
+  <text x="34" y="252" font-size="13" fill="#9AA3B5">Nettoyer &amp; convertir</text>
+  <text x="34" y="292" font-size="13" fill="#9AA3B5">Supprimer metadonnees</text>
+  <text x="34" y="332" font-size="13" fill="#9AA3B5">A propos</text>
+
+  <!-- Sidebar bottom -->
+  <text x="24" y="640" font-size="10" fill="#9AA3B5">v1.0.0 - MIT License</text>
+  <text x="24" y="660" font-size="10" fill="#9AA3B5">Vos fichiers ne quittent</text>
+  <text x="24" y="674" font-size="10" fill="#9AA3B5">jamais votre ordinateur.</text>
+
+  <!-- Top bar -->
+  <text x="290" y="52" font-size="24" font-weight="bold" fill="#E8EBF2">Extraire le texte</text>
+  <rect x="1040" y="30" width="40" height="26" rx="6" fill="#E5484D"/>
+  <text x="1051" y="47" font-size="11" fill="#FFFFFF">FR</text>
+  <rect x="1084" y="30" width="40" height="26" rx="6" fill="#1B1F2C"/>
+  <text x="1095" y="47" font-size="11" fill="#9AA3B5">EN</text>
+
+  <text x="290" y="80" font-size="13" fill="#9AA3B5">Recupere le texte d'un ou plusieurs PDF dans des fichiers TXT et JSON.</text>
+
+  <!-- File picker card -->
+  <rect x="290" y="100" width="830" height="96" rx="16" fill="#1B1F2C" stroke="#2A3040"/>
+  <rect x="310" y="118" width="790" height="44" rx="12" fill="#232937" stroke="#2A3040"/>
+  <text x="705" y="145" font-size="14" font-weight="bold" fill="#E8EBF2" text-anchor="middle">Choisir des fichiers PDF</text>
+  <text x="310" y="182" font-size="13" fill="#9AA3B5">Aucun fichier selectionne</text>
+
+  <!-- Output card -->
+  <rect x="290" y="212" width="830" height="60" rx="16" fill="#1B1F2C" stroke="#2A3040"/>
+  <text x="310" y="247" font-size="13" fill="#9AA3B5">Dossier de sortie</text>
+  <rect x="900" y="224" width="120" height="36" rx="10" fill="#232937"/>
+  <text x="925" y="247" font-size="12" fill="#E8EBF2">Parcourir...</text>
+  <rect x="1024" y="224" width="76" height="36" rx="10" fill="#10131B" stroke="#2A3040"/>
+
+  <!-- Options card -->
+  <rect x="290" y="288" width="830" height="120" rx="16" fill="#1B1F2C" stroke="#2A3040"/>
+  <rect x="310" y="308" width="18" height="18" rx="5" fill="#232937" stroke="#2A3040"/>
+  <circle cx="319" cy="317" r="6" fill="#E5484D"/>
+  <text x="340" y="323" font-size="13" fill="#E8EBF2">OCR pour les PDF scans ( necessite Tesseract )</text>
+  <rect x="310" y="340" width="150" height="30" rx="8" fill="#10131B" stroke="#2A3040"/>
+  <text x="322" y="360" font-size="12" fill="#E8EBF2">fra+eng</text>
+
+  <text x="880" y="320" font-size="13" fill="#9AA3B5">Format de sortie</text>
+  <rect x="880" y="334" width="70" height="28" rx="6" fill="#E5484D"/>
+  <text x="897" y="353" font-size="11" fill="#FFFFFF">TXT</text>
+  <rect x="954" y="334" width="70" height="28" rx="6" fill="#232937"/>
+  <text x="970" y="353" font-size="11" fill="#E8EBF2">JSON</text>
+  <rect x="1028" y="334" width="90" height="28" rx="6" fill="#232937"/>
+  <text x="1038" y="353" font-size="11" fill="#E8EBF2">TXT+JSON</text>
+
+  <!-- Run button -->
+  <rect x="290" y="428" width="700" height="46" rx="12" fill="#E5484D"/>
+  <text x="640" y="457" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Lancer</text>
+  <rect x="1006" y="428" width="114" height="46" rx="12" fill="none" stroke="#2A3040"/>
+  <text x="1032" y="457" font-size="13" fill="#E8EBF2">Reinitialiser</text>
+
+  <!-- Progress -->
+  <rect x="290" y="490" width="700" height="8" rx="4" fill="#2A3040"/>
+  <rect x="1146" y="478" width="130" height="30" rx="8" fill="none" stroke="#2A3040"/>
+  <text x="1163" y="498" font-size="11" fill="#2EA05C">Ouvrir le dossier</text>
+
+  <!-- Log console -->
+  <rect x="290" y="520" width="830" height="150" rx="12" fill="#10131B" stroke="#2A3040"/>
+  <text x="310" y="548" font-size="12" fill="#C8D0E0" font-family="Consolas, 'DejaVu Sans Mono', monospace">Pret. Selectionnez des fichiers puis lancez un outil.</text>
+  <text x="310" y="572" font-size="12" fill="#7ED9A0" font-family="Consolas, 'DejaVu Sans Mono', monospace">+ document1_text.txt</text>
+  <text x="310" y="596" font-size="12" fill="#7ED9A0" font-family="Consolas, 'DejaVu Sans Mono', monospace">+ document2_text.txt</text>
+  <text x="310" y="620" font-size="12" fill="#9AA3B5" font-family="Consolas, 'DejaVu Sans Mono', monospace">Extraction reussie : 12 page(s), 48213 caracteres.</text>
+
+  <!-- Footer -->
+  <rect x="250" y="718" width="1010" height="42" fill="#171A24"/>
+  <text x="290" y="744" font-size="11" fill="#9AA3B5">Vos fichiers ne quittent jamais votre ordinateur.</text>
+  <rect x="1080" y="728" width="140" height="24" rx="6" fill="none" stroke="#2A3040"/>
+  <text x="1112" y="744" font-size="11" fill="#E8EBF2">Projet GitHub</text>
+</svg>
